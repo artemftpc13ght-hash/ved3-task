@@ -1,0 +1,323 @@
+/* Modern CSS Variables */
+:root {
+  --primary-color: #6366f1;
+  --primary-hover: #4f46e5;
+  --fire-blue: #3b82f6;
+  --fire-light: #60a5fa;
+  --fire-glow: #93c5fd;
+  --background-color: #0f172a;
+  --card-background: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --border-color: #334155;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+  --radius: 16px;
+  --transition: all 0.3s ease-in-out;
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  color: var(--text-primary);
+  line-height: 1.6;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* App Container */
+div {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Tasks List */
+ul {
+  list-style: none;
+  display: grid;
+  gap: 20px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+/* Fire Animation */
+ul::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: linear-gradient(45deg, transparent, var(--fire-blue), transparent);
+  border-radius: var(--radius);
+  opacity: 0;
+  transition: var(--transition);
+  z-index: -1;
+  filter: blur(20px);
+}
+
+ul:hover::before {
+  opacity: 0.6;
+  animation: fireGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes fireGlow {
+  0% {
+    opacity: 0.4;
+    filter: blur(15px) brightness(1);
+  }
+  50% {
+    opacity: 0.7;
+    filter: blur(20px) brightness(1.2);
+  }
+  100% {
+    opacity: 0.5;
+    filter: blur(25px) brightness(1.5);
+  }
+}
+
+/* Task Card */
+ul > div {
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fire effect on individual task cards */
+ul > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    var(--fire-glow), 
+    var(--fire-light), 
+    var(--fire-blue),
+    transparent);
+  transition: var(--transition);
+  opacity: 0;
+}
+
+ul:hover > div::before {
+  left: 100%;
+  opacity: 0.3;
+  transition: left 0.8s ease-in-out, opacity 0.4s ease-in-out;
+}
+
+ul > div:hover {
+  box-shadow: 
+    0 0 20px var(--fire-blue),
+    0 0 40px var(--fire-glow),
+    var(--shadow-lg);
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--fire-light);
+}
+
+ul > div:hover::before {
+  left: 100%;
+  opacity: 0.4;
+}
+
+/* Task Title */
+ul > div p:first-child {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  line-height: 1.4;
+  background: linear-gradient(135deg, var(--text-primary), var(--fire-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Task Text */
+ul > div p:last-child {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Input Container */
+input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: var(--transition);
+  background: var(--card-background);
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--fire-blue);
+  box-shadow: 
+    0 0 0 3px b(59rg 130 246 / 0.2),
+    0 0 20px rgb(59 130 246 / 0.3);
+  transform: translateY(-2px);
+  background: var(--card-background);
+}
+
+input::placeholder {
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* Button */
+button {
+  background: linear-gradient(135deg, var(--primary-color), var(--fire-blue));
+  color: white;
+  border: none;
+  padding: 16px 32px;
+  border-radius: var(--radius);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 100%;
+  margin-top: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255,255,255,0.3), 
+    transparent);
+  transition: left 0.5s ease-in-out;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  background: linear-gradient(135deg, var(--primary-hover), #2563eb);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 10px 25px rgba(59, 130, 246, 0.4),
+    var(--shadow-lg);
+}
+
+button:active {
+  transform: translateY(-1px);
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 
+    0 0 0 3px rgb(59 130 246 / 0.4),
+    0 0 30px rgb(59 130 246 / 0.5);
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  div {
+    padding: 40px 20px;
+  }
+  
+  ul {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  }
+  
+  /* Input group for larger screens */
+  input:first-of-type {
+    margin-right: 15px;
+    margin-bottom: 0;
+    width: calc(50% - 8px);
+  }
+  
+  input:last-of-type {
+    margin-left: 15px;
+    margin-bottom: 0;
+    width: calc(50% - 8px);
+  }
+  
+  button {
+    width: auto;
+    min-width: 160px;
+    padding: 16px 40px;
+  }
+}
+
+/* Loading state animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+ul > div {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Fire particle effects */
+@keyframes fireParticle {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-20px) scale(0);
+    opacity: 0;
+  }
+}
+
+ul:hover > div::after {
+  content: '🔥';
+  position: absolute;
+  font-size: 12px;
+  animation: fireParticle 1s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Empty state */
+ul:empty::before {
+  content: "No tasks yet. Add your first task above!";
+  text-align: center;
+  color: var(--text-secondary);
+  font-style: italic;
+  padding: 60px 20px;
+  display: block;
+  font-size: 1.1rem;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius);
+  background: rgba(30, 41, 59, 0.5);
+}
